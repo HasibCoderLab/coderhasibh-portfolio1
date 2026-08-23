@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Mail, MapPin, Send, Github, Linkedin, Twitter } from "lucide-react";
+import { Mail, MapPin, Send, Github, Linkedin, Facebook, Instagram } from "lucide-react";
 import { personal } from "@/lib/constants";
 
 export default function ContactPage() {
@@ -33,7 +33,8 @@ export default function ContactPage() {
   const socialLinks = [
     { href: personal.social.github, label: "GitHub", Icon: Github },
     { href: personal.social.linkedin, label: "LinkedIn", Icon: Linkedin },
-    { href: personal.social.twitter, label: "Twitter", Icon: Twitter },
+    { href: personal.social.facebook, label: "Facebook", Icon: Facebook },
+    { href: personal.social.instagram, label: "Instagram", Icon: Instagram },
   ];
 
   return (

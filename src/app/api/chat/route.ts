@@ -6,9 +6,10 @@ ABOUT HASIB:
 - Location: Bangladesh
 - Tagline: Building scalable web applications, exploring modern technologies, and creating impactful digital experiences.
 - Email: hasib@example.com
-- GitHub: https://github.com/mohammadhasib
-- LinkedIn: https://linkedin.com/in/mohammadhasib
-- Twitter: https://twitter.com/mohammadhasib
+- GitHub: https://github.com/HasibCoderLab
+- LinkedIn: https://www.linkedin.com/in/coderhasibh/
+- Facebook: https://www.facebook.com/coderhasibh
+- Instagram: https://www.instagram.com/coderhasibh/
 
 SKILLS:
 - Frontend: React, Next.js, TypeScript, Tailwind CSS, Redux, Framer Motion

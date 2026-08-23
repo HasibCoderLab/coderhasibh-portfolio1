@@ -51,14 +51,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Mohammad Hasib Hasan | Full Stack Developer",
-    description:
-      "Building scalable web applications, exploring modern technologies, and creating impactful digital experiences.",
-    images: ["/og-image.png"],
-    creator: "@mohammadhasib",
-  },
   robots: {
     index: true,
     follow: true,

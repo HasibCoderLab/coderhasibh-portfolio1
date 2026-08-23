@@ -11,9 +11,10 @@ export const personal = {
   ],
   resumeUrl: "/resume.pdf",
   social: {
-    github: "https://github.com/mohammadhasib",
-    linkedin: "https://linkedin.com/in/mohammadhasib",
-    twitter: "https://twitter.com/mohammadhasib",
+    github: "https://github.com/HasibCoderLab",
+    linkedin: "https://www.linkedin.com/in/coderhasibh/",
+    facebook: "https://www.facebook.com/coderhasibh",
+    instagram: "https://www.instagram.com/coderhasibh/",
     email: "hasib@example.com",
   },
 }
@@ -36,8 +37,22 @@ export const skills = {
 }
 
 export const tools = [
+  { name: "React", category: "Frontend", icon: "React" },
+  { name: "Next.js", category: "Frontend", icon: "NextJs" },
+  { name: "TypeScript", category: "Language", icon: "TypeScript" },
+  { name: "JavaScript", category: "Language", icon: "JavaScript" },
+  { name: "Node.js", category: "Backend", icon: "Node" },
+  { name: "Express.js", category: "Backend", icon: "Express" },
+  { name: "MongoDB", category: "Backend", icon: "MongoDB" },
+  { name: "Mongoose", category: "Backend", icon: "Mongoose" },
+  { name: "Tailwind CSS", category: "Frontend", icon: "Tailwind" },
+  { name: "C++", category: "Language", icon: "Cpp" },
+  { name: "Linux", category: "OS", icon: "Linux" },
+  { name: "pnpm", category: "Package Manager", icon: "Pnpm" },
+  { name: "npm", category: "Package Manager", icon: "Npm" },
   { name: "VS Code", category: "Editor", icon: "Code2" },
   { name: "Git", category: "Version Control", icon: "GitBranch" },
+  { name: "WebStorm", category: "Editor", icon: "WebStorm" },
   { name: "GitHub", category: "Platform", icon: "Github" },
   { name: "ChatGPT", category: "AI Assistant", icon: "Bot" },
   { name: "Claude", category: "AI Assistant", icon: "Brain" },

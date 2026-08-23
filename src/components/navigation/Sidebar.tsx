@@ -15,7 +15,8 @@ import {
   X,
   Github,
   Linkedin,
-  Twitter,
+  Facebook,
+  Instagram,
   ExternalLink,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -35,7 +36,8 @@ const navIcons: Record<string, React.ElementType> = {
 const socialLinks = [
   { href: personal.social.github, label: "GitHub", Icon: Github },
   { href: personal.social.linkedin, label: "LinkedIn", Icon: Linkedin },
-  { href: personal.social.twitter, label: "Twitter", Icon: Twitter },
+  { href: personal.social.facebook, label: "Facebook", Icon: Facebook },
+  { href: personal.social.instagram, label: "Instagram", Icon: Instagram },
 ];
 
 export default function Sidebar() {

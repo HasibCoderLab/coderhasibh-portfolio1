@@ -53,7 +53,7 @@ export const projects: Project[] = [
     ],
     links: {
       visit: "https://lms-platform.example.com",
-      github: "https://github.com/mohammadhasib/lms-platform",
+      github: "https://github.com/HasibCoderLab/lms-platform",
     },
   },
   {
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     ],
     links: {
       visit: "https://progress-tracker.example.com",
-      github: "https://github.com/mohammadhasib/progress-tracker",
+      github: "https://github.com/HasibCoderLab/progress-tracker",
     },
   },
   {
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       "API optimization and cost management strategies",
     ],
     links: {
-      github: "https://github.com/mohammadhasib/ai-content-generator",
+      github: "https://github.com/HasibCoderLab/ai-content-generator",
     },
   },
   {
@@ -159,7 +159,7 @@ export const projects: Project[] = [
       "Production deployment and DevOps workflows",
     ],
     links: {
-      github: "https://github.com/mohammadhasib/saas-boilerplate",
+      github: "https://github.com/HasibCoderLab/saas-boilerplate",
     },
   },
 ]
