@@ -10,6 +10,13 @@ import { getAllProjects } from "@/lib/projects-data";
 export default function HomePage() {
   const featuredProjects = getAllProjects().slice(0, 4);
 
+  const seededLevel = (index: number) => {
+    let t = (index + 1) * 2654435761;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) % 5;
+  };
+
   return (
     <div className="relative">
       <Spotlight className="-top-40 left-0 md:-top-20 md:left-60" fill="#8b5cf6" />
@@ -240,7 +247,7 @@ export default function HomePage() {
                 {Array.from({ length: 35 }).map((_, week) => (
                   <div key={week} className="flex flex-col gap-1">
                     {Array.from({ length: 7 }).map((_, day) => {
-                      const level = Math.floor(Math.random() * 5);
+                      const level = seededLevel(week * 7 + day);
                       return (
                         <div
                           key={day}
@@ -301,7 +308,7 @@ export default function HomePage() {
 
       <footer className="border-t border-zinc-800/50 px-6 py-8 md:px-12">
         <div className="mx-auto max-w-5xl flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-sm text-zinc-600">
+          <p className="text-sm text-zinc-600" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} Mohammad Hasib Hasan
           </p>
           <p className="text-sm text-zinc-600">
