@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllProjectSlugs } from "@/lib/projects-data";
+// import { getAllSnippetSlugs } from "@/lib/snippets-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://hasib.dev";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/projects`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/tools`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/blog`, lastModified, changeFrequency: "weekly", priority: 0.5 },
+    // { url: `${base}/snippets`, lastModified, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/contact`, lastModified, changeFrequency: "yearly", priority: 0.6 },
   ];
 
@@ -23,6 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })
   );
+
+  // const snippetRoutes: MetadataRoute.Sitemap = getAllSnippetSlugs().map(
+  //   (slug) => ({
+  //     url: `${base}/snippets/${slug}`,
+  //     lastModified,
+  //     changeFrequency: "monthly",
+  //     priority: 0.6,
+  //   })
+  // );
 
   return [...staticRoutes, ...projectRoutes];
 }

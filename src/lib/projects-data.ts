@@ -4,9 +4,9 @@ export interface Project {
   slug: string;
   description: string;
   detailedDescription: string;
-  image: string;
+  image?: string;
   tags: string[];
-  category: "Full Stack" | "AI" | "Education" | "SaaS";
+  category: "Full Stack" | "AI" | "Education" | "SaaS" | "Client Work";
   status: "active" | "archived";
   techStack: string[];
   features: string[];
@@ -21,13 +21,48 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "1",
-    title: "LMS Platform",
-    slug: "lms-platform",
-    description: "Complete Learning Management System with course management, user dashboards, and role-based access.",
+    title: "UR Shop BD",
+    slug: "ur-shop-bd",
+    description:
+      "A client e-commerce storefront built with Next.js, TypeScript, Prisma, and PostgreSQL.",
     detailedDescription:
-      "A comprehensive Learning Management System (LMS) platform built with the MERN Stack. This real-world e-learning application includes course management, user enrollments, role-based authentication, and a powerful admin dashboard similar to platforms like Udemy and Coursera.",
-    image: "/lms.jpg",
-    tags: ["Education", "MERN", "Full-Stack", "E-learning", "React", "Node.js"],
+      "UR Shop BD is a client e-commerce application with a responsive product storefront, catalog browsing, and a type-safe data layer built on Prisma and PostgreSQL.",
+    image: "/E-Commers-Site.png",
+    tags: ["Client Work", "E-commerce", "Next.js", "Prisma", "PostgreSQL"],
+    category: "Client Work",
+    status: "active",
+    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    features: [
+      "Responsive storefront with a product catalog",
+      "Product detail pages and cart flow",
+      "Type-safe database access with Prisma",
+      "Server-rendered pages for fast loads",
+    ],
+    challenges: [
+      "Modeling products, orders, and inventory with Prisma",
+      "Keeping storefront pages fast and server-rendered",
+      "Maintaining end-to-end TypeScript type safety",
+    ],
+    learningOutcomes: [
+      "Prisma schema design and relational data modeling",
+      "PostgreSQL-backed e-commerce data flows",
+      "Next.js App Router patterns for commerce pages",
+      "Type-safe full-stack development with TypeScript",
+    ],
+    links: {
+      visit: "https://ur-shop-bd.vercel.app/",
+    },
+  },
+  {
+    id: "2",
+    title: "English Hunt LMS",
+    slug: "english-hunt-lms",
+    description:
+      "Learning management system with course management, enrollments, and role-based dashboards.",
+    detailedDescription:
+      "English Hunt LMS is a learning management system for managing courses, lessons, and student enrollments, with role-based access for administrators, instructors, and learners.",
+    image: "/English-Hunt-LMS.png",
+    tags: ["Education", "LMS", "Full-Stack", "E-learning"],
     category: "Education",
     status: "active",
     techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "JWT", "Redux"],
@@ -51,19 +86,15 @@ export const projects: Project[] = [
       "State management with Redux for large applications",
       "Protected routes and middleware implementation",
     ],
-    links: {
-      visit: "https://lms-platform.example.com",
-      github: "https://github.com/HasibCoderLab/lms-platform",
-    },
+    links: {},
   },
   {
-    id: "2",
+    id: "3",
     title: "Educational Progress Tracker",
     slug: "educational-progress-tracker",
     description: "Track student progress, assignments, and performance analytics in real-time.",
     detailedDescription:
       "An intelligent educational progress tracking system that helps educators monitor student performance, manage assignments, and generate insightful analytics. Features real-time progress visualization and automated reporting.",
-    image: "/tracker.jpg",
     tags: ["Education", "Analytics", "Full-Stack", "Data Visualization"],
     category: "Education",
     status: "active",
@@ -87,19 +118,15 @@ export const projects: Project[] = [
       "Real-time data synchronization patterns",
       "Building role-specific dashboard interfaces",
     ],
-    links: {
-      visit: "https://progress-tracker.example.com",
-      github: "https://github.com/HasibCoderLab/progress-tracker",
-    },
+    links: {},
   },
   {
-    id: "3",
+    id: "4",
     title: "AI Content Generator",
     slug: "ai-content-generator",
     description: "AI-powered content creation platform with multi-format generation and editing.",
     detailedDescription:
       "A sophisticated AI content generation platform that leverages LLMs to create blog posts, marketing copy, social media content, and more. Features fine-tuned prompts, template management, and collaborative editing.",
-    image: "/ai-content.jpg",
     tags: ["AI", "SaaS", "Full-Stack", "Content Creation"],
     category: "AI",
     status: "active",
@@ -123,18 +150,15 @@ export const projects: Project[] = [
       "Real-time collaboration features implementation",
       "API optimization and cost management strategies",
     ],
-    links: {
-      github: "https://github.com/HasibCoderLab/ai-content-generator",
-    },
+    links: {},
   },
   {
-    id: "4",
+    id: "5",
     title: "SaaS Boilerplate",
     slug: "saas-boilerplate",
     description: "Production-ready SaaS starter with authentication, billing, and team management.",
     detailedDescription:
       "A comprehensive SaaS boilerplate that accelerates product development. Includes authentication, subscription billing, team management, API rate limiting, and deployment configurations out of the box.",
-    image: "/saas.jpg",
     tags: ["SaaS", "Full-Stack", "Boilerplate", "Production"],
     category: "SaaS",
     status: "active",
@@ -158,9 +182,7 @@ export const projects: Project[] = [
       "Multi-tenant database design strategies",
       "Production deployment and DevOps workflows",
     ],
-    links: {
-      github: "https://github.com/HasibCoderLab/saas-boilerplate",
-    },
+    links: {},
   },
 ]
 
@@ -182,4 +204,11 @@ export function getAllProjects(): Project[] {
   return [...projects]
 }
 
-export const projectCategories = ["All", "Full Stack", "AI", "Education", "SaaS"] as const
+export const projectCategories = [
+  "All",
+  "Full Stack",
+  "AI",
+  "Education",
+  "SaaS",
+  "Client Work",
+] as const

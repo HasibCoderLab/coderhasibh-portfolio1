@@ -13,6 +13,12 @@
   --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
   --animate-blink-cursor: blink-cursor 1s steps(2, start) infinite;
   --animate-shimmer: shimmer 3.5s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-border-spin: border-spin 9s linear infinite;
+  --animate-timeline-travel: timeline-travel 5s ease-in-out infinite;
+  --animate-aurora-a: aurora-a 20s ease-in-out infinite;
+  --animate-aurora-b: aurora-b 26s ease-in-out infinite;
+  --animate-aurora-c: aurora-c 32s ease-in-out infinite;
 }
 
 @keyframes spotlight {
@@ -28,6 +34,38 @@
 @keyframes blink-cursor {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes border-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes timeline-travel {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6%, 8%, 0) scale(1.12); }
+}
+
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(8%, -6%, 0) scale(1); }
+}
+
+@keyframes aurora-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-4%, -8%, 0) scale(1.15); }
 }
 
 :root {

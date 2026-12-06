@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { AnimatedWords } from "@/components/ui/animated-words";
 
 export function PageHeader({
   eyebrow,
@@ -21,7 +22,7 @@ export function PageHeader({
         </p>
       ) : null}
       <h1 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
-        {title}
+        <AnimatedWords text={title} />
       </h1>
       {description ? (
         <p className="mt-4 text-pretty text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -60,7 +61,7 @@ export function SectionHeading({
           </p>
         ) : null}
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-          {title}
+          <AnimatedWords text={title} />
         </h2>
         {description ? (
           <p className="mt-2 text-pretty text-sm leading-relaxed text-zinc-400 sm:text-base">

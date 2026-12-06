@@ -87,6 +87,10 @@ export default function ExperiencePage() {
               aria-hidden="true"
               className="absolute bottom-0 left-[7px] top-2 w-px bg-gradient-to-b from-zinc-700 via-zinc-800 to-transparent"
             />
+            <span
+              aria-hidden="true"
+              className="absolute left-[4px] top-2 h-2 w-2 animate-timeline-travel rounded-full bg-violet-400 shadow-[0_0_14px_rgba(167,139,250,0.85)]"
+            />
 
             <div className="space-y-8">
               {experienceData.map((item, index) => {

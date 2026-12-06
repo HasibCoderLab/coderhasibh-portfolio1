@@ -42,19 +42,26 @@ export function Hero() {
         <div className="max-w-2xl">
           <motion.div {...item(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/40 px-3 py-1 text-xs font-medium text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              </span>
               Available for work
             </span>
           </motion.div>
 
           <motion.h1
             {...item(0.06)}
-            className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl"
+            className="mt-6 text-balance text-4xl font-bold leading-[1.05] tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl"
           >
-            <span className="sr-only">Mohammad Hasib Hasan</span>
-            <span aria-hidden="true" className="block min-h-[2.1em] sm:min-h-[1.1em]">
+            <span className="sr-only">Hi, I&apos;m Mohammad Hasib Hasan</span>
+            <span
+              aria-hidden="true"
+              className="block min-h-[3.3em] sm:min-h-[2.1em]"
+            >
+              <span className="text-zinc-50">{"Hi, I'm "}</span>
               {reduce ? (
-                <span className={nameGradient}>MOHAMMAD HASIB HASAN</span>
+                <span className={nameGradient}>Mohammad Hasib Hasan</span>
               ) : (
                 <TypingAnimation
                   className={`${nameGradient} leading-[1.05]`}
@@ -65,7 +72,7 @@ export function Hero() {
                   cursorStyle="line"
                   startOnView={false}
                 >
-                  MOHAMMAD HASIB HASAN
+                  Mohammad Hasib Hasan
                 </TypingAnimation>
               )}
             </span>

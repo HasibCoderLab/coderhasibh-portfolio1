@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects-data";
@@ -9,22 +10,40 @@ export function ProjectCard({ project }: { project: Project }) {
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-800/60 bg-zinc-900/20 transition-all duration-300 hover:border-zinc-700/70 hover:bg-zinc-900/40"
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b border-zinc-800/60 bg-gradient-to-br from-zinc-900 to-zinc-950">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(to_right,#52525b_1px,transparent_1px),linear-gradient(to_bottom,#52525b_1px,transparent_1px)] [background-size:32px_32px]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-violet-500/10 blur-2xl"
-        />
-        <span className="absolute left-4 top-4 rounded-md border border-zinc-700/60 bg-zinc-950/60 px-2.5 py-1 text-[11px] font-medium text-zinc-400 backdrop-blur">
+        {project.image ? (
+          <>
+            <Image
+              src={project.image}
+              alt={`${project.title} preview`}
+              fill
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-zinc-950/50 via-transparent to-zinc-950/25"
+            />
+          </>
+        ) : (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(to_right,#52525b_1px,transparent_1px),linear-gradient(to_bottom,#52525b_1px,transparent_1px)] [background-size:32px_32px]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-violet-500/10 blur-2xl"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center text-6xl font-semibold text-zinc-100/[0.06]"
+            >
+              {project.title.charAt(0)}
+            </span>
+          </>
+        )}
+        <span className="absolute left-4 top-4 z-10 rounded-md border border-zinc-700/60 bg-zinc-950/60 px-2.5 py-1 text-[11px] font-medium text-zinc-300 backdrop-blur">
           {project.category}
-        </span>
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center text-6xl font-semibold text-zinc-100/[0.06]"
-        >
-          {project.title.charAt(0)}
         </span>
       </div>
 

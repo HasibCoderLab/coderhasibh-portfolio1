@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Sidebar from "@/components/navigation/Sidebar";
 import { SiteFooter } from "@/components/navigation/site-footer";
 import Chatbot from "@/components/sections/Chatbot";
+import { AmbientBackground } from "@/components/ui/ambient-background";
+import { PointerGlow } from "@/components/ui/pointer-glow";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { personal } from "@/lib/constants";
 import "./globals.css";
 
@@ -56,7 +59,6 @@ export const metadata: Metadata = {
     description:
       "Building scalable web applications, exploring modern technologies, and creating impactful digital experiences.",
   },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -93,9 +95,12 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <AmbientBackground />
+        <PointerGlow />
+        <ScrollProgress />
         <div className="flex min-h-screen">
           <Sidebar />
-          <div className="flex min-h-screen flex-1 flex-col md:ml-[260px]">
+          <div className="flex min-h-screen min-w-0 flex-1 flex-col md:ml-[260px]">
             <main id="main" className="flex-1">
               {children}
             </main>

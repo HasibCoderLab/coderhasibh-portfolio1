@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -116,20 +117,33 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <Reveal delay={0.05}>
             <div className="relative mt-10 flex aspect-[16/8] items-center justify-center overflow-hidden rounded-2xl border border-zinc-800/60 bg-gradient-to-br from-zinc-900 to-zinc-950">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,#52525b_1px,transparent_1px),linear-gradient(to_bottom,#52525b_1px,transparent_1px)] [background-size:40px_40px]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -left-10 -top-10 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl"
-              />
-              <span
-                aria-hidden="true"
-                className="relative text-6xl font-semibold text-zinc-100/10"
-              >
-                {project.title.charAt(0)}
-              </span>
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 896px, 100vw"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,#52525b_1px,transparent_1px),linear-gradient(to_bottom,#52525b_1px,transparent_1px)] [background-size:40px_40px]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute -left-10 -top-10 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative text-6xl font-semibold text-zinc-100/10"
+                  >
+                    {project.title.charAt(0)}
+                  </span>
+                </>
+              )}
             </div>
           </Reveal>
 

@@ -1,4 +1,4 @@
-import { Code2 } from "lucide-react";
+import { BrainCircuit, Code2, Database } from "lucide-react";
 import {
   SiGit,
   SiGithub,
@@ -24,7 +24,15 @@ import {
   SiPnpm,
   SiNpm,
   SiWebstorm,
+  SiRedux,
+  SiFramer,
+  SiPostgresql,
+  SiOpenapiinitiative,
+  SiGraphql,
+  SiGooglegemini,
+  SiLangchain,
 } from "react-icons/si";
+import { FaAws } from "react-icons/fa6";
 import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
@@ -56,7 +64,12 @@ const iconMap: Record<string, { Icon: React.ElementType; color: string }> = {
   Express: { Icon: SiExpress, color: "#e6edf3" },
   MongoDB: { Icon: SiMongodb, color: "#47A248" },
   Mongoose: { Icon: SiMongoose, color: "#cc4b4b" },
+  Postgres: { Icon: SiPostgresql, color: "#4169E1" },
+  Api: { Icon: SiOpenapiinitiative, color: "#6BA539" },
+  Graphql: { Icon: SiGraphql, color: "#E10098" },
   Tailwind: { Icon: SiTailwindcss, color: "#06B6D4" },
+  Redux: { Icon: SiRedux, color: "#764ABC" },
+  Framer: { Icon: SiFramer, color: "#0055FF" },
   Cpp: { Icon: SiCplusplus, color: "#00599C" },
   Linux: { Icon: SiLinux, color: "#FCC624" },
   Pnpm: { Icon: SiPnpm, color: "#F9AD00" },
@@ -67,11 +80,16 @@ const iconMap: Record<string, { Icon: React.ElementType; color: string }> = {
   Github: { Icon: SiGithub, color: "#e6edf3" },
   Bot: { Icon: OpenAiIcon, color: "#10A37F" },
   Brain: { Icon: SiClaude, color: "#D97757" },
+  Gemini: { Icon: SiGooglegemini, color: "#8E75B2" },
+  Langchain: { Icon: SiLangchain, color: "#2DD4BF" },
+  Vector: { Icon: Database, color: "#A78BFA" },
+  Agent: { Icon: BrainCircuit, color: "#C084FC" },
   Pen: { Icon: SiCursor, color: "#e6edf3" },
   Figma: { Icon: SiFigma, color: "#F24E1E" },
   Container: { Icon: SiDocker, color: "#2496ED" },
   Network: { Icon: SiPostman, color: "#FF6C37" },
   Cloud: { Icon: SiVercel, color: "#e6edf3" },
+  Aws: { Icon: FaAws, color: "#FF9900" },
   Kanban: { Icon: SiLinear, color: "#7C8CF8" },
   FileText: { Icon: SiNotion, color: "#e6edf3" },
 };

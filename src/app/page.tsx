@@ -3,19 +3,15 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/sections/hero";
 import { OrbitCanvas, WaveCanvas } from "@/components/sections/three-backgrounds";
 import { ProjectCard } from "@/components/sections/project-card";
+import { Playground } from "@/components/sections/playground";
+import { TechMarquee } from "@/components/sections/tech-marquee";
+import { Stats } from "@/components/sections/stats";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/page-header";
 import { buttonClass } from "@/components/ui/button";
-import { personal, skills } from "@/lib/constants";
+import { personal } from "@/lib/constants";
 import { getAllProjects } from "@/lib/projects-data";
-
-const capabilityGroups = [
-  { title: "Frontend", items: skills.frontend },
-  { title: "Backend", items: skills.backend },
-  { title: "Tooling", items: skills.tools },
-  { title: "AI", items: skills.ai },
-];
 
 export default function HomePage() {
   const featuredProjects = getAllProjects().slice(0, 4);
@@ -23,6 +19,8 @@ export default function HomePage() {
   return (
     <div>
       <Hero />
+      <TechMarquee />
+      <Stats />
 
       <section className="border-t border-zinc-800/50 py-20 md:py-24">
         <Container>
@@ -56,33 +54,7 @@ export default function HomePage() {
       <section className="border-t border-zinc-800/50 py-20 md:py-24">
         <Container>
           <Reveal>
-            <SectionHeading
-              eyebrow="Capabilities"
-              title="What I work with"
-              description="The stack I reach for when shipping products, from interface to infrastructure."
-            />
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-zinc-800/60 bg-zinc-800/40 sm:grid-cols-2 lg:grid-cols-4">
-              {capabilityGroups.map((group) => (
-                <div key={group.title} className="bg-zinc-950/70 p-6">
-                  <h3 className="text-sm font-medium text-zinc-200">
-                    {group.title}
-                  </h3>
-                  <ul className="mt-4 space-y-2">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="text-sm leading-relaxed text-zinc-500"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <Playground />
           </Reveal>
         </Container>
       </section>
@@ -90,7 +62,12 @@ export default function HomePage() {
       <section className="border-t border-zinc-800/50 py-20 md:py-24">
         <Container>
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-zinc-800/60 bg-gradient-to-br from-zinc-900/60 via-zinc-950 to-zinc-950 px-6 py-12 sm:px-10 md:py-16">
+            <div className="relative overflow-hidden rounded-3xl p-px">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[220%] w-[220%] animate-border-spin bg-[conic-gradient(from_0deg,transparent_0deg,rgba(139,124,246,0.55)_55deg,transparent_120deg,transparent_240deg,rgba(232,121,249,0.45)_300deg,transparent_360deg)] opacity-70 blur-[2px]"
+              />
+              <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] border border-zinc-800/60 bg-gradient-to-br from-zinc-900/60 via-zinc-950 to-zinc-950 px-6 py-12 sm:px-10 md:py-16">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-70"
@@ -132,6 +109,7 @@ export default function HomePage() {
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
+              </div>
               </div>
             </div>
           </Reveal>
