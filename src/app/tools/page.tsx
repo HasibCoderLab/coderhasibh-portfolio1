@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
 import { Code2 } from "lucide-react";
 import {
   SiGit,
@@ -28,7 +25,11 @@ import {
   SiNpm,
   SiWebstorm,
 } from "react-icons/si";
+import { Container } from "@/components/ui/container";
+import { PageHeader } from "@/components/ui/page-header";
+import { Reveal } from "@/components/ui/reveal";
 import { tools } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 function VsCodeIcon({ className }: { className?: string }) {
   return (
@@ -75,98 +76,120 @@ const iconMap: Record<string, { Icon: React.ElementType; color: string }> = {
   FileText: { Icon: SiNotion, color: "#e6edf3" },
 };
 
-const colorMap: Record<string, string> = {
-  Frontend: "from-cyan-500/10 to-cyan-600/5 border-cyan-500/10",
-  Backend: "from-green-500/10 to-green-600/5 border-green-500/10",
-  Language: "from-yellow-500/10 to-yellow-600/5 border-yellow-500/10",
-  OS: "from-violet-500/10 to-violet-600/5 border-violet-500/10",
-  "Package Manager": "from-rose-500/10 to-rose-600/5 border-rose-500/10",
-  Editor: "from-blue-500/10 to-blue-600/5 border-blue-500/10",
-  "Version Control": "from-orange-500/10 to-orange-600/5 border-orange-500/10",
-  Platform: "from-gray-500/10 to-gray-600/5 border-gray-500/10",
-  "AI Assistant": "from-emerald-500/10 to-emerald-600/5 border-emerald-500/10",
-  Design: "from-pink-500/10 to-pink-600/5 border-pink-500/10",
-  Container: "from-sky-500/10 to-sky-600/5 border-sky-500/10",
-  "API Testing": "from-orange-500/10 to-orange-600/5 border-orange-500/10",
-  Deployment: "from-indigo-500/10 to-indigo-600/5 border-indigo-500/10",
-  "Project Mgmt": "from-violet-500/10 to-violet-600/5 border-violet-500/10",
-  Documentation: "from-yellow-500/10 to-yellow-600/5 border-yellow-500/10",
+const categoryThemes: Record<string, { card: string; label: string }> = {
+  Frontend: {
+    card: "border-cyan-500/15 from-cyan-500/10 to-cyan-600/5 hover:border-cyan-400/40 hover:shadow-cyan-500/10",
+    label: "text-cyan-400",
+  },
+  Language: {
+    card: "border-yellow-500/15 from-yellow-500/10 to-yellow-600/5 hover:border-yellow-400/40 hover:shadow-yellow-500/10",
+    label: "text-yellow-400",
+  },
+  Backend: {
+    card: "border-emerald-500/15 from-emerald-500/10 to-emerald-600/5 hover:border-emerald-400/40 hover:shadow-emerald-500/10",
+    label: "text-emerald-400",
+  },
+  OS: {
+    card: "border-amber-500/15 from-amber-500/10 to-amber-600/5 hover:border-amber-400/40 hover:shadow-amber-500/10",
+    label: "text-amber-400",
+  },
+  "Package Manager": {
+    card: "border-red-500/15 from-red-500/10 to-red-600/5 hover:border-red-400/40 hover:shadow-red-500/10",
+    label: "text-red-400",
+  },
+  Editor: {
+    card: "border-blue-500/15 from-blue-500/10 to-blue-600/5 hover:border-blue-400/40 hover:shadow-blue-500/10",
+    label: "text-blue-400",
+  },
+  "Version Control": {
+    card: "border-orange-500/15 from-orange-500/10 to-orange-600/5 hover:border-orange-400/40 hover:shadow-orange-500/10",
+    label: "text-orange-400",
+  },
+  Platform: {
+    card: "border-violet-500/15 from-violet-500/10 to-violet-600/5 hover:border-violet-400/40 hover:shadow-violet-500/10",
+    label: "text-violet-400",
+  },
+  "AI Assistant": {
+    card: "border-fuchsia-500/15 from-fuchsia-500/10 to-fuchsia-600/5 hover:border-fuchsia-400/40 hover:shadow-fuchsia-500/10",
+    label: "text-fuchsia-400",
+  },
+  Design: {
+    card: "border-pink-500/15 from-pink-500/10 to-pink-600/5 hover:border-pink-400/40 hover:shadow-pink-500/10",
+    label: "text-pink-400",
+  },
+  Container: {
+    card: "border-sky-500/15 from-sky-500/10 to-sky-600/5 hover:border-sky-400/40 hover:shadow-sky-500/10",
+    label: "text-sky-400",
+  },
+  "API Testing": {
+    card: "border-orange-500/15 from-orange-500/10 to-orange-600/5 hover:border-orange-400/40 hover:shadow-orange-500/10",
+    label: "text-orange-400",
+  },
+  Deployment: {
+    card: "border-indigo-500/15 from-indigo-500/10 to-indigo-600/5 hover:border-indigo-400/40 hover:shadow-indigo-500/10",
+    label: "text-indigo-400",
+  },
+  "Project Mgmt": {
+    card: "border-purple-500/15 from-purple-500/10 to-purple-600/5 hover:border-purple-400/40 hover:shadow-purple-500/10",
+    label: "text-purple-400",
+  },
+  Documentation: {
+    card: "border-slate-500/15 from-slate-500/10 to-slate-600/5 hover:border-slate-400/40 hover:shadow-slate-500/10",
+    label: "text-slate-300",
+  },
 };
 
-const categoryColors: Record<string, string> = {
-  Frontend: "text-cyan-400",
-  Backend: "text-green-400",
-  Language: "text-yellow-300",
-  OS: "text-violet-400",
-  "Package Manager": "text-rose-400",
-  Editor: "text-blue-400",
-  "Version Control": "text-orange-400",
-  Platform: "text-gray-400",
-  "AI Assistant": "text-emerald-400",
-  Design: "text-pink-400",
-  Container: "text-sky-400",
-  "API Testing": "text-orange-400",
-  Deployment: "text-indigo-400",
-  "Project Mgmt": "text-violet-400",
-  Documentation: "text-yellow-400",
+const defaultTheme = {
+  card: "border-zinc-800/60 from-zinc-900/30 to-zinc-950 hover:border-zinc-700/70 hover:shadow-black/20",
+  label: "text-zinc-500",
 };
 
 export default function ToolsPage() {
   return (
-    <div className="px-6 pt-24 pb-20 md:px-12 md:pt-28">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/50 px-4 py-1.5 text-sm text-zinc-400 mb-6">
-            Developer Toolkit
-          </span>
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-100 sm:text-5xl md:text-6xl">
-            Tools & Technologies
-          </h1>
-          <p className="mt-4 text-lg text-zinc-400">
-            The tools I use daily to build and ship software
-          </p>
-        </motion.div>
+    <div className="page-shell">
+      <Container>
+        <PageHeader
+          eyebrow="Toolkit"
+          title="Tools & technologies"
+          description="The editors, languages, and platforms I reach for while building and shipping software."
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        >
-          {tools.map((tool, i) => {
-            const entry = iconMap[tool.icon] || { Icon: Code2, color: "#a1a1aa" };
-            const { Icon, color } = entry;
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool, index) => {
+            const { Icon, color } = iconMap[tool.icon] ?? {
+              Icon: Code2,
+              color: "#a1a1aa",
+            };
+            const theme = categoryThemes[tool.category] ?? defaultTheme;
             return (
-              <motion.div
-                key={tool.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.03 }}
-                className={`group rounded-xl border bg-gradient-to-b ${colorMap[tool.category] || "from-zinc-800/30 to-zinc-900/30 border-zinc-800/30"} p-5 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg`}
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-800/50 transition-transform duration-300 group-hover:scale-110">
-                    <Icon className="h-6 w-6" style={{ color }} />
+              <Reveal key={tool.name} delay={index * 0.015}>
+                <div
+                  className={cn(
+                    "group flex items-center gap-4 rounded-xl border bg-gradient-to-br p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg",
+                    theme.card
+                  )}
+                >
+                  <div
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border transition-transform duration-200 group-hover:scale-110"
+                    style={{
+                      backgroundColor: `${color}1a`,
+                      borderColor: `${color}33`,
+                    }}
+                  >
+                    <Icon className="h-5 w-5" style={{ color }} />
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-base font-semibold text-zinc-100 truncate group-hover:text-zinc-50 transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-medium text-zinc-100">
                       {tool.name}
                     </h3>
-                    <p className={`text-xs ${categoryColors[tool.category] || "text-zinc-500"}`}>
-                      {tool.category}
-                    </p>
+                    <p className={cn("text-xs", theme.label)}>{tool.category}</p>
                   </div>
                 </div>
-              </motion.div>
+              </Reveal>
             );
           })}
-        </motion.div>
-      </div>
+        </div>
+      </Container>
     </div>
   );
 }

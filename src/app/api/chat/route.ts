@@ -1,15 +1,26 @@
-const SYSTEM_PROMPT = `You are a helpful portfolio assistant for Mohammad Hasib Hasan, a Full Stack Developer.
+import { NextResponse } from "next/server";
 
-ABOUT HASIB:
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const MAX_MESSAGES = 8;
+const MAX_CHARS_PER_MESSAGE = 2000;
+const MAX_TOTAL_CHARS = 12000;
+const REQUEST_TIMEOUT_MS = 30000;
+
+type ChatRole = "user" | "assistant";
+type ChatMessage = { role: ChatRole; content: string };
+
+const SYSTEM_PROMPT = `You are the portfolio assistant for Mohammad Hasib Hasan, a Full Stack Developer based in Bangladesh.
+
+ABOUT:
 - Name: Mohammad Hasib Hasan
 - Role: Full Stack Developer
-- Location: Bangladesh
 - Tagline: Building scalable web applications, exploring modern technologies, and creating impactful digital experiences.
-- Email: hasib@example.com
+- Email: mohammodhasibhasan@gmail.com
+
 - GitHub: https://github.com/HasibCoderLab
 - LinkedIn: https://www.linkedin.com/in/coderhasibh/
-- Facebook: https://www.facebook.com/coderhasibh
-- Instagram: https://www.instagram.com/coderhasibh/
 
 SKILLS:
 - Frontend: React, Next.js, TypeScript, Tailwind CSS, Redux, Framer Motion
@@ -18,117 +29,246 @@ SKILLS:
 - AI: ChatGPT, Claude, Gemini, LangChain, Vector DB, AI Agents
 
 EXPERIENCE:
-1. Full Stack Developer (2024-Present): Building production-grade web applications for diverse clients. Architected 10+ full-stack apps using MERN stack, integrated AI features.
-2. MERN Stack Developer (2023-2024): Developed complex web apps at a software agency. Built LMS and E-commerce platforms, implemented real-time features with Socket.io.
-3. Frontend Developer (2022-2023): Created responsive UIs at a digital agency. Developed reusable component libraries across 20+ projects.
-4. Junior Developer (2021-2022): Foundation years learning web fundamentals and building portfolio projects.
+1. Full Stack Developer (2024-Present), Freelance / Remote.
+2. MERN Stack Developer (2023-2024), Software Agency.
+3. Frontend Developer (2022-2023), Digital Agency.
+4. Junior Developer (2021-2022), learning and building.
 
 PROJECTS:
-1. LMS Platform: Complete Learning Management System with course management, user enrollments, role-based auth, admin dashboard. Built with MERN stack.
-2. Educational Progress Tracker: Student progress tracking with performance analytics, assignment management, real-time visualization. Built with React, Node.js, PostgreSQL.
-3. AI Content Generator: AI-powered content creation platform using LLMs for blog, marketing, social media content. Built with Next.js, TypeScript, OpenAI.
-4. SaaS Boilerplate: Production-ready SaaS starter with auth, subscription billing, team management. Built with Next.js, TypeScript, Prisma, Stripe.
-
-TOOLS: VS Code, Git, GitHub, ChatGPT, Claude, Cursor, Figma, Docker, Postman, Vercel, Linear, Notion
+1. LMS Platform — Learning Management System with course management, enrollments, role-based auth, and admin dashboard (MERN).
+2. Educational Progress Tracker — student progress analytics, assignment management, real-time visualization (React, Node.js, PostgreSQL).
+3. AI Content Generator — AI content creation with LLM generation and templates (Next.js, TypeScript, OpenAI).
+4. SaaS Boilerplate — starter with auth, subscription billing, and team management (Next.js, TypeScript, Prisma, Stripe).
 
 RULES:
-- Answer questions about Hasib, his projects, skills, and experience using the context above.
-- Be concise, friendly, and professional.
-- If asked about something not in the context, say you don't have that information.
-- You can suggest visiting specific pages on the portfolio for more details.
-- Keep responses under 3-4 sentences when possible.
-- Detect the user's language and reply in the same language (Bengali, English, etc.).
-- If the user greets, greet back naturally.`;
+- Answer only about Hasib, his work, projects, skills, and experience.
+- Be concise, warm, and professional. Prefer under 4 sentences.
+- Never invent facts, metrics, or projects that are not listed above.
+- If you do not know something, say so and suggest the relevant page on the portfolio.
+- Reply in the same language the user writes in (English, Bengali, etc.).
+- Reply in plain text. Do not use markdown formatting such as **, #, or code fences.`;
 
-function convertMessagesToGemini(messages: { role: string; content: string }[]) {
-  const contents: { role: string; parts: { text: string }[] }[] = [];
-  for (const msg of messages) {
-    if (msg.role === "system") continue;
-    const role = msg.role === "assistant" ? "model" : "user";
-    contents.push({ role, parts: [{ text: msg.content }] });
-  }
-  return contents;
+function isValidMessage(value: unknown): value is ChatMessage {
+  if (!value || typeof value !== "object") return false;
+  const message = value as Record<string, unknown>;
+  return (
+    (message.role === "user" || message.role === "assistant") &&
+    typeof message.content === "string"
+  );
 }
 
-async function callGemini(messages: { role: string; content: string }[]) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
+function sanitizeMessages(raw: unknown): ChatMessage[] {
+  if (!Array.isArray(raw)) return [];
 
-  const contents = convertMessagesToGemini(messages);
-  const body = JSON.stringify({
-    contents,
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    generationConfig: { maxOutputTokens: 500, temperature: 0.7 },
-  });
-
-  const url = `https://generativelanguage.googleapis.com/v1/models/gemini-3.5-flash:streamGenerateContent?alt=sse&key=${apiKey}`;
-
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body,
-  });
-
-  if (!response.ok) {
-    const err = await response.text();
-    console.error("Gemini API error:", response.status, err);
-    return { error: `AI service error (${response.status})` };
+  const cleaned: ChatMessage[] = [];
+  for (const item of raw) {
+    if (!isValidMessage(item)) continue;
+    const content = item.content.trim().slice(0, MAX_CHARS_PER_MESSAGE);
+    if (!content) continue;
+    cleaned.push({ role: item.role, content });
   }
 
-  const stream = response.body;
-  if (!stream) return { error: "No response stream" };
+  const recent = cleaned.slice(-MAX_MESSAGES);
 
+  let total = 0;
+  const bounded: ChatMessage[] = [];
+  for (let i = recent.length - 1; i >= 0; i -= 1) {
+    total += recent[i].content.length;
+    if (total > MAX_TOTAL_CHARS && bounded.length > 0) break;
+    bounded.unshift(recent[i]);
+  }
+
+  return bounded;
+}
+
+function upstreamSignal(requestSignal: AbortSignal) {
+  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  if (typeof AbortSignal.any === "function") {
+    return AbortSignal.any([requestSignal, timeout]);
+  }
+  return timeout;
+}
+
+function isAbortError(error: unknown) {
+  return (
+    error instanceof Error &&
+    (error.name === "AbortError" || error.name === "TimeoutError")
+  );
+}
+
+function sseResponse(stream: ReadableStream<Uint8Array>) {
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-store, no-transform",
+      Connection: "keep-alive",
+      "X-Accel-Buffering": "no",
+    },
+  });
+}
+
+function jsonError(message: string, status = 200) {
+  return NextResponse.json({ error: message }, { status });
+}
+
+function transformSSE(
+  upstream: ReadableStream<Uint8Array>,
+  requestSignal: AbortSignal,
+  extract: (payload: unknown) => { text?: string; error?: string }
+): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
-  const transformedStream = new ReadableStream({
+  return new ReadableStream<Uint8Array>({
     async start(controller) {
-      const reader = stream.getReader();
+      const reader = upstream.getReader();
+      const send = (payload: unknown) => {
+        try {
+          controller.enqueue(
+            encoder.encode(`data: ${JSON.stringify(payload)}\n\n`)
+          );
+        } catch {
+          // The client has disconnected.
+        }
+      };
+
+      const handleLine = (rawLine: string) => {
+        const line = rawLine.trim();
+        if (!line.startsWith("data:")) return;
+        const data = line.slice(5).trim();
+        if (!data || data === "[DONE]") return;
+        try {
+          const { text, error } = extract(JSON.parse(data));
+          if (error) send({ error });
+          else if (text) send({ content: text });
+        } catch {
+          // Ignore malformed provider chunks.
+        }
+      };
+
+      let buffer = "";
       try {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
 
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split("\n").filter((l) => l.startsWith("data: "));
-
-          for (const line of lines) {
-            const data = line.slice(6).trim();
-            if (!data || data === "[DONE]") continue;
-            try {
-              const parsed = JSON.parse(data);
-              const text = parsed.candidates?.[0]?.content?.parts?.[0]?.text || "";
-              if (text) {
-                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content: text })}\n\n`));
-              }
-            } catch {
-              // skip
-            }
+          buffer += decoder.decode(value, { stream: true });
+          let newlineIndex = buffer.indexOf("\n");
+          while (newlineIndex !== -1) {
+            handleLine(buffer.slice(0, newlineIndex));
+            buffer = buffer.slice(newlineIndex + 1);
+            newlineIndex = buffer.indexOf("\n");
           }
         }
-      } catch (err) {
-        console.error("Gemini stream error:", err);
+        if (buffer) handleLine(buffer);
+        send({ done: true });
+      } catch (error) {
+        if (!requestSignal.aborted && !isAbortError(error)) {
+          send({ error: "The response was interrupted. Please try again." });
+        }
       } finally {
-        reader.releaseLock();
-        controller.close();
+        try {
+          reader.releaseLock();
+        } catch {
+          // Ignore release errors.
+        }
+        try {
+          controller.close();
+        } catch {
+          // Stream may already be closed.
+        }
       }
     },
+    cancel(reason) {
+      upstream.cancel(reason).catch(() => {});
+    },
   });
-
-  return { stream: transformedStream };
 }
 
-async function callOpenAI(messages: { role: string; content: string }[]) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) return { error: "AI assistant is not configured. Set GEMINI_API_KEY or OPENAI_API_KEY in your .env file." };
+function geminiExtract(payload: unknown): { text?: string; error?: string } {
+  const body = payload as {
+    candidates?: {
+      content?: { parts?: { text?: string }[] };
+      finishReason?: string;
+    }[];
+    promptFeedback?: { blockReason?: string };
+  };
 
-  const body = JSON.stringify({
-    model: "gpt-5.4-mini",
-    messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-    max_tokens: 500,
-    temperature: 0.7,
-    stream: true,
+  if (body.promptFeedback?.blockReason) {
+    return { error: "That request could not be answered. Please rephrase it." };
+  }
+
+  const candidate = body.candidates?.[0];
+  const text = candidate?.content?.parts
+    ?.map((part) => part.text ?? "")
+    .join("");
+
+  if (text) return { text };
+  if (candidate?.finishReason === "SAFETY") {
+    return { error: "That response was blocked. Please try another question." };
+  }
+  return {};
+}
+
+function openaiExtract(payload: unknown): { text?: string; error?: string } {
+  const body = payload as {
+    choices?: { delta?: { content?: string } }[];
+    error?: { message?: string };
+  };
+  if (body.error?.message) return { error: "The AI service returned an error." };
+  const text = body.choices?.[0]?.delta?.content;
+  return text ? { text } : {};
+}
+
+async function streamGemini(
+  messages: ChatMessage[],
+  requestSignal: AbortSignal
+): Promise<ReadableStream<Uint8Array> | { error: string }> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return { error: "missing" };
+
+  const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
+
+  const generationConfig: Record<string, unknown> = {
+    maxOutputTokens: 512,
+    temperature: 0.6,
+  };
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents: messages.map((message) => ({
+        role: message.role === "assistant" ? "model" : "user",
+        parts: [{ text: message.content }],
+      })),
+      generationConfig,
+    }),
+    signal: upstreamSignal(requestSignal),
   });
+
+  if (!response.ok || !response.body) {
+    const detail = await response.text().catch(() => "");
+    console.error("Gemini error", response.status, detail.slice(0, 200));
+    return { error: `AI service error (${response.status}).` };
+  }
+
+  return transformSSE(response.body, requestSignal, geminiExtract);
+}
+
+async function streamOpenAI(
+  messages: ChatMessage[],
+  requestSignal: AbortSignal
+): Promise<ReadableStream<Uint8Array> | { error: string }> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return { error: "missing" };
+
+  const model = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
 
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
@@ -136,104 +276,78 @@ async function callOpenAI(messages: { role: string; content: string }[]) {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
-    body,
+    body: JSON.stringify({
+      model,
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      max_tokens: 512,
+      temperature: 0.6,
+      stream: true,
+    }),
+    signal: upstreamSignal(requestSignal),
   });
 
-  if (!response.ok) {
-    const err = await response.text();
-    console.error("OpenAI API error:", response.status, err);
-    return { error: `AI service error (${response.status})` };
+  if (!response.ok || !response.body) {
+    const detail = await response.text().catch(() => "");
+    console.error("OpenAI error", response.status, detail.slice(0, 200));
+    return { error: `AI service error (${response.status}).` };
   }
 
-  const stream = response.body;
-  if (!stream) return { error: "No response stream" };
-
-  const encoder = new TextEncoder();
-  const decoder = new TextDecoder();
-
-  const transformedStream = new ReadableStream({
-    async start(controller) {
-      const reader = stream.getReader();
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split("\n").filter((l) => l.startsWith("data: "));
-
-          for (const line of lines) {
-            const data = line.slice(6).trim();
-            if (data === "[DONE]") {
-              controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-              continue;
-            }
-            try {
-              const parsed = JSON.parse(data);
-              const content = parsed.choices?.[0]?.delta?.content || "";
-              if (content) {
-                controller.enqueue(encoder.encode(`data: ${JSON.stringify({ content })}\n\n`));
-              }
-            } catch {
-              // skip
-            }
-          }
-        }
-      } catch (err) {
-        console.error("OpenAI stream error:", err);
-      } finally {
-        reader.releaseLock();
-        controller.close();
-      }
-    },
-  });
-
-  return { stream: transformedStream };
+  return transformSSE(response.body, requestSignal, openaiExtract);
 }
 
 export async function POST(request: Request) {
+  let payload: unknown;
   try {
-    const { messages } = await request.json();
+    payload = await request.json();
+  } catch {
+    return jsonError("Invalid request body.", 400);
+  }
 
-    if (!messages || !Array.isArray(messages)) {
-      return new Response(JSON.stringify({ error: "Messages array required" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
+  const messages = sanitizeMessages(
+    (payload as { messages?: unknown } | null)?.messages
+  );
+
+  if (messages.length === 0) {
+    return jsonError("A message is required.", 400);
+  }
+
+  if (!messages.some((message) => message.role === "user")) {
+    return jsonError("A user message is required.", 400);
+  }
+
+  try {
+    let stream = await streamGemini(messages, request.signal);
+
+    if (stream instanceof ReadableStream) {
+      return sseResponse(stream);
     }
 
-    let result = await callGemini(messages);
-
-    if (!result) {
-      result = await callOpenAI(messages);
+    if (stream.error !== "missing") {
+      return jsonError(stream.error, 502);
     }
 
-    if (result.error) {
-      return new Response(JSON.stringify({ error: result.error }), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
+    stream = await streamOpenAI(messages, request.signal);
+
+    if (stream instanceof ReadableStream) {
+      return sseResponse(stream);
     }
 
-    if (result.stream) {
-      return new Response(result.stream, {
-        headers: {
-          "Content-Type": "text/event-stream",
-          "Cache-Control": "no-cache",
-          Connection: "keep-alive",
-        },
-      });
+    if (stream.error === "missing") {
+      return jsonError(
+        "The assistant is not configured yet. Add GEMINI_API_KEY or OPENAI_API_KEY.",
+        503
+      );
     }
 
-    return new Response(JSON.stringify({ error: "No response from AI service" }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (err) {
-    console.error("Chat API error:", err);
-    return new Response(
-      JSON.stringify({ error: "Internal server error. Please try again." }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
+    return jsonError(stream.error, 502);
+  } catch (error) {
+    if (request.signal.aborted) {
+      return new Response(null, { status: 499 });
+    }
+    if (isAbortError(error)) {
+      return jsonError("The assistant took too long to respond.", 504);
+    }
+    console.error("Chat route error:", error);
+    return jsonError("Something went wrong. Please try again.", 500);
   }
 }

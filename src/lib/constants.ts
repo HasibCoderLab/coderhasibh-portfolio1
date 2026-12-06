@@ -1,7 +1,7 @@
 export const personal = {
   name: "Mohammad Hasib Hasan",
   role: "Full Stack Developer",
-  email: "hasib@example.com",
+  email: "mohammodhasibhasan@gmail.com",
   location: "Bangladesh",
   tagline: "Building scalable web applications, exploring modern technologies, and creating impactful digital experiences.",
   about: [
@@ -15,7 +15,7 @@ export const personal = {
     linkedin: "https://www.linkedin.com/in/coderhasibh/",
     facebook: "https://www.facebook.com/coderhasibh",
     instagram: "https://www.instagram.com/coderhasibh/",
-    email: "hasib@example.com",
+    email: "mohammodhasibhasan@gmail.com",
   },
 }
 

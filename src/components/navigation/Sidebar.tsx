@@ -17,7 +17,6 @@ import {
   Linkedin,
   Facebook,
   Instagram,
-  ExternalLink,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -40,61 +39,65 @@ const socialLinks = [
   { href: personal.social.instagram, label: "Instagram", Icon: Instagram },
 ];
 
+function isActivePath(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export default function Sidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
       document.body.style.overflow = "";
-    }
-    return () => { document.body.style.overflow = ""; };
+    };
   }, [mobileOpen]);
 
   return (
     <>
-      <aside className="hidden md:flex flex-col w-[260px] h-screen px-5 py-8 bg-zinc-950/80 border-r border-zinc-800/50 fixed left-0 top-0 overflow-y-auto z-40 backdrop-blur-xl">
-        <Link href="/" className="flex items-center gap-3 mb-8 group">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-sm font-bold text-white shadow-lg shadow-violet-500/20 group-hover:shadow-violet-500/40 transition-shadow">
+      <aside className="fixed left-0 top-0 z-40 hidden h-screen w-[260px] flex-col overflow-y-auto border-r border-zinc-800/50 bg-zinc-950/80 px-5 py-8 backdrop-blur-xl md:flex">
+        <Link href="/" className="group mb-8 flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition-shadow group-hover:shadow-violet-500/40">
             H
           </div>
           <div>
-            <p className="font-semibold text-zinc-100 text-sm leading-tight">Mohammad Hasib</p>
+            <p className="text-sm font-semibold leading-tight text-zinc-100">
+              Mohammad Hasib
+            </p>
             <p className="text-[11px] text-zinc-500">{personal.role}</p>
           </div>
         </Link>
 
-        <nav className="flex-1">
-          <p className="text-[11px] text-zinc-600 uppercase tracking-wider mb-3 font-medium">Navigation</p>
+        <nav className="flex-1" aria-label="Primary">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-zinc-600">
+            Navigation
+          </p>
           <ul className="space-y-1">
             {navItems.map(({ href, label }) => {
               const Icon = navIcons[label] || Home;
-              const active = pathname === href;
+              const active = isActivePath(pathname, href);
               return (
                 <li key={href}>
                   <Link
                     href={href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200",
+                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-200",
                       active
                         ? "bg-zinc-800/80 text-zinc-50 shadow-sm"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
+                        : "text-zinc-400 hover:bg-zinc-800/40 hover:text-zinc-200"
                     )}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="h-4 w-4" />
                     <span>{label}</span>
-                    {active && (
+                    {active ? (
                       <motion.div
                         layoutId="active-nav"
-                        className="ml-auto w-1 h-1 rounded-full bg-violet-500"
+                        className="ml-auto h-1 w-1 rounded-full bg-violet-500"
                       />
-                    )}
+                    ) : null}
                   </Link>
                 </li>
               );
@@ -102,8 +105,10 @@ export default function Sidebar() {
           </ul>
         </nav>
 
-        <div className="pt-6 border-t border-zinc-800/50">
-          <p className="text-[11px] text-zinc-600 uppercase tracking-wider mb-3 font-medium">Connect</p>
+        <div className="border-t border-zinc-800/50 pt-6">
+          <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-zinc-600">
+            Connect
+          </p>
           <div className="flex gap-2">
             {socialLinks.map(({ href, label, Icon }) => (
               <a
@@ -112,23 +117,27 @@ export default function Sidebar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-8 h-8 rounded-lg bg-zinc-800/50 flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-zinc-700/50 transition-all"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-800/50 text-zinc-400 transition-all hover:bg-zinc-700/50 hover:text-zinc-100"
               >
-                <Icon className="w-4 h-4" />
+                <Icon className="h-4 w-4" />
               </a>
             ))}
           </div>
         </div>
 
-        <p className="mt-4 text-[10px] text-zinc-700">
-          Built with Next.js & Tailwind
-        </p>
+        <a
+          href={personal.resumeUrl}
+          download
+          className="mt-6 flex items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:bg-zinc-800/60 hover:text-zinc-100"
+        >
+          Download resume
+        </a>
       </aside>
 
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800/50 px-4 py-3">
+      <div className="fixed left-0 right-0 top-0 z-50 border-b border-zinc-800/50 bg-zinc-950/80 px-4 py-3 backdrop-blur-xl md:hidden">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-xs font-bold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-bold text-white">
               H
             </div>
             <span className="text-sm font-semibold text-zinc-100">Hasib</span>
@@ -136,23 +145,24 @@ export default function Sidebar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="w-9 h-9 rounded-lg bg-zinc-800/50 flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-800/50 text-zinc-400 transition-colors hover:text-zinc-100"
             aria-label="Open menu"
+            aria-expanded={mobileOpen}
           >
-            <Menu className="w-4 h-4" />
+            <Menu className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <div className="md:hidden h-14" />
+      <div className="h-14 md:hidden" />
 
       <AnimatePresence>
-        {mobileOpen && (
+        {mobileOpen ? (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="md:hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm md:hidden"
             onClick={() => setMobileOpen(false)}
           >
             <motion.aside
@@ -161,11 +171,12 @@ export default function Sidebar() {
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               onClick={(e) => e.stopPropagation()}
-              className="absolute right-0 top-0 h-full w-full max-w-[320px] bg-zinc-950 border-l border-zinc-800/50 overflow-y-auto"
+              className="absolute right-0 top-0 h-full w-full max-w-[320px] overflow-y-auto border-l border-zinc-800/50 bg-zinc-950"
+              aria-label="Mobile navigation"
             >
-              <div className="flex items-center justify-between p-5 border-b border-zinc-800/50">
+              <div className="flex items-center justify-between border-b border-zinc-800/50 p-5">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-xs font-bold text-white">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-bold text-white">
                     H
                   </div>
                   <div>
@@ -176,34 +187,35 @@ export default function Sidebar() {
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-lg bg-zinc-800/50 flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-800/50 text-zinc-400 transition-colors hover:text-zinc-100"
                   aria-label="Close menu"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="p-5">
-                <p className="text-[11px] text-zinc-600 uppercase tracking-wider mb-3 font-medium">
+                <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-zinc-600">
                   Navigation
                 </p>
                 <ul className="space-y-1">
                   {navItems.map(({ href, label }) => {
                     const Icon = navIcons[label] || Home;
-                    const active = pathname === href;
+                    const active = isActivePath(pathname, href);
                     return (
                       <li key={href}>
                         <Link
                           href={href}
                           onClick={() => setMobileOpen(false)}
+                          aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex items-center gap-3 px-3 py-3 rounded-lg text-sm transition-all",
+                            "flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-all",
                             active
                               ? "bg-zinc-800/80 text-zinc-50"
-                              : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
+                              : "text-zinc-400 hover:bg-zinc-800/40 hover:text-zinc-200"
                           )}
                         >
-                          <Icon className="w-4 h-4" />
+                          <Icon className="h-4 w-4" />
                           <span>{label}</span>
                         </Link>
                       </li>
@@ -211,8 +223,8 @@ export default function Sidebar() {
                   })}
                 </ul>
 
-                <div className="mt-8 pt-6 border-t border-zinc-800/50">
-                  <p className="text-[11px] text-zinc-600 uppercase tracking-wider mb-3 font-medium">
+                <div className="mt-8 border-t border-zinc-800/50 pt-6">
+                  <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-zinc-600">
                     Connect
                   </p>
                   <div className="flex gap-3">
@@ -223,49 +235,49 @@ export default function Sidebar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="w-10 h-10 rounded-xl bg-zinc-800/50 flex items-center justify-center text-zinc-400 hover:text-zinc-100 hover:bg-zinc-700/50 transition-all"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-800/50 text-zinc-400 transition-all hover:bg-zinc-700/50 hover:text-zinc-100"
                       >
-                        <Icon className="w-5 h-5" />
+                        <Icon className="h-5 w-5" />
                       </a>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-8">
-                  <a
-                    href={personal.resumeUrl}
-                    download
-                    className="flex items-center justify-center gap-2 w-full rounded-xl bg-zinc-100 text-zinc-950 px-4 py-3 text-sm font-semibold hover:bg-zinc-200 transition-all"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    Download Resume
-                  </a>
-                </div>
+                <a
+                  href={personal.resumeUrl}
+                  download
+                  className="mt-8 flex w-full items-center justify-center rounded-xl bg-zinc-100 px-4 py-3 text-sm font-semibold text-zinc-950 transition-all hover:bg-zinc-200"
+                >
+                  Download resume
+                </a>
               </div>
             </motion.aside>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
 
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-3 pb-3">
-        <div className="bg-zinc-900/95 backdrop-blur-lg border border-zinc-800/50 rounded-2xl px-2 py-2 shadow-2xl shadow-black/40">
+      <nav
+        className="fixed bottom-0 left-0 right-0 z-50 px-3 pb-3 md:hidden"
+        aria-label="Quick navigation"
+      >
+        <div className="rounded-2xl border border-zinc-800/50 bg-zinc-900/95 px-2 py-2 shadow-2xl shadow-black/40 backdrop-blur-lg">
           <div className="flex items-center justify-around">
             {navItems.slice(0, 5).map(({ href, label }) => {
               const Icon = navIcons[label] || Home;
-              const active = pathname === href;
+              const active = isActivePath(pathname, href);
               return (
                 <Link
                   key={href}
                   href={href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl transition-all",
+                    "flex flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 transition-all",
                     active
                       ? "text-violet-400"
                       : "text-zinc-500 hover:text-zinc-300"
                   )}
-                  aria-label={label}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="h-5 w-5" />
                   <span className="text-[9px] font-medium">{label}</span>
                 </Link>
               );
@@ -273,10 +285,10 @@ export default function Sidebar() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-zinc-500 hover:text-zinc-300 transition-all"
+              className="flex flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-zinc-500 transition-all hover:text-zinc-300"
               aria-label="More"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="h-5 w-5" />
               <span className="text-[9px] font-medium">More</span>
             </button>
           </div>
