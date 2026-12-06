@@ -35,10 +35,12 @@ EXPERIENCE:
 4. Junior Developer (2021-2022), learning and building.
 
 PROJECTS:
-1. LMS Platform — Learning Management System with course management, enrollments, role-based auth, and admin dashboard (MERN).
-2. Educational Progress Tracker — student progress analytics, assignment management, real-time visualization (React, Node.js, PostgreSQL).
-3. AI Content Generator — AI content creation with LLM generation and templates (Next.js, TypeScript, OpenAI).
-4. SaaS Boilerplate — starter with auth, subscription billing, and team management (Next.js, TypeScript, Prisma, Stripe).
+1. UR Shop BD (client work) — production-grade Bangladeshi e-commerce platform with a server-rendered catalog, real PostgreSQL cart, COD checkout, order tracking, and URIA, a bilingual AI shopping assistant (Next.js, TypeScript, Prisma, PostgreSQL).
+2. English Hunt LMS (client work) — learning management system plus a multi-tenant institute management workspace for courses, quizzes, admissions, batches, attendance, finance, and exams (React, Express, Prisma, PostgreSQL, Gemini).
+3. MoneyFlow (SaaS) — AI-first personal finance platform for accounts, budgets, savings goals, reports, and spending insights, with exact BDT money arithmetic and secure sessions (Next.js, NestJS, Prisma, PostgreSQL).
+4. Educational Progress Tracker — student progress analytics, assignment management, and real-time visualization (React, Node.js, PostgreSQL).
+5. AI Content Generator — AI content creation with LLM generation and templates (Next.js, TypeScript, OpenAI).
+6. SaaS Boilerplate — starter with auth, subscription billing, and team management (Next.js, TypeScript, Prisma, Stripe).
 
 RULES:
 - Answer only about Hasib, his work, projects, skills, and experience.

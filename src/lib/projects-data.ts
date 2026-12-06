@@ -1,3 +1,10 @@
+export type ProjectCategory =
+  | "Full Stack"
+  | "AI"
+  | "Education"
+  | "SaaS"
+  | "Client Work";
+
 export interface Project {
   id: string;
   title: string;
@@ -6,7 +13,8 @@ export interface Project {
   detailedDescription: string;
   image?: string;
   tags: string[];
-  category: "Full Stack" | "AI" | "Education" | "SaaS" | "Client Work";
+  category: ProjectCategory;
+  categories?: ProjectCategory[];
   status: "active" | "archived";
   techStack: string[];
   features: string[];
@@ -24,30 +32,54 @@ export const projects: Project[] = [
     title: "UR Shop BD",
     slug: "ur-shop-bd",
     description:
-      "A client e-commerce storefront built with Next.js, TypeScript, Prisma, and PostgreSQL.",
+      "A production-grade Bangladeshi e-commerce platform with a real cart, COD checkout, order tracking, and an AI shopping assistant.",
     detailedDescription:
-      "UR Shop BD is a client e-commerce application with a responsive product storefront, catalog browsing, and a type-safe data layer built on Prisma and PostgreSQL.",
-    image: "/E-Commers-Site.png",
-    tags: ["Client Work", "E-commerce", "Next.js", "Prisma", "PostgreSQL"],
+      "UR Shop BD is a client e-commerce platform built as a modular monolith with Next.js, TypeScript, Prisma, and PostgreSQL. The storefront is fully server-rendered with a real database-backed catalog, authentication, customer accounts, an admin panel, and URIA — a bilingual AI shopping assistant that answers questions about products, prices, stock, and store policies.",
+    image: "/Projects/E-Commers-Site.png",
+    tags: [
+      "Client Work",
+      "E-commerce",
+      "Next.js",
+      "Prisma",
+      "PostgreSQL",
+      "AI Assistant",
+    ],
     category: "Client Work",
     status: "active",
-    techStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Prisma",
+      "PostgreSQL",
+      "Zod",
+      "Gemini",
+      "Vitest",
+    ],
     features: [
-      "Responsive storefront with a product catalog",
-      "Product detail pages and cart flow",
-      "Type-safe database access with Prisma",
-      "Server-rendered pages for fast loads",
+      "Server-rendered storefront with a real database-backed catalog",
+      "Catalog search, category and price filters, sorting, and URL-based pagination",
+      "Product pages with image gallery, specs, stock status, and related products",
+      "PostgreSQL-backed cart for guests and customers with merge on login",
+      "Transactional cash-on-delivery checkout with server-authoritative pricing",
+      "Customer accounts with bcrypt auth, HttpOnly sessions, and role-based access",
+      "Order history and public order tracking by order number and phone",
+      "URIA, a bilingual AI shopping assistant with live store lookups",
+      "Admin settings and AI analytics panel",
     ],
     challenges: [
-      "Modeling products, orders, and inventory with Prisma",
-      "Keeping storefront pages fast and server-rendered",
-      "Maintaining end-to-end TypeScript type safety",
+      "Modeling catalog, inventory, carts, and orders in a relational schema with Prisma",
+      "Keeping pricing and stock server-authoritative during checkout to prevent tampering",
+      "Making checkout transactional and idempotent so double submits cannot double-reserve inventory",
+      "Merging guest carts into customer carts on login without losing items",
+      "Grounding a bilingual AI assistant in live store data with a safe fallback mode",
     ],
     learningOutcomes: [
-      "Prisma schema design and relational data modeling",
-      "PostgreSQL-backed e-commerce data flows",
-      "Next.js App Router patterns for commerce pages",
-      "Type-safe full-stack development with TypeScript",
+      "Modular monolith architecture with domain services and repositories",
+      "Prisma schema design and PostgreSQL transactions",
+      "Authentication with bcrypt hashing, HttpOnly sessions, and role-based access",
+      "Server Components and Server Actions in the Next.js App Router",
+      "Building an AI assistant grounded in live store data",
     ],
     links: {
       visit: "https://ur-shop-bd.vercel.app/",
@@ -58,35 +90,119 @@ export const projects: Project[] = [
     title: "English Hunt LMS",
     slug: "english-hunt-lms",
     description:
-      "Learning management system with course management, enrollments, and role-based dashboards.",
+      "A client LMS and multi-tenant institute management workspace for courses, quizzes, attendance, finance, and exams.",
     detailedDescription:
-      "English Hunt LMS is a learning management system for managing courses, lessons, and student enrollments, with role-based access for administrators, instructors, and learners.",
-    image: "/English-Hunt-LMS.png",
-    tags: ["Education", "LMS", "Full-Stack", "E-learning"],
-    category: "Education",
+      "English Hunt is a client learning platform that grew from a course-selling site into a full LMS plus a multi-tenant institute management workspace for coaching centers and schools in Bangladesh. Students learn through courses, quizzes, vocabulary, and sentence practice, while staff manage admissions, batches, attendance, finance, exams, and results from one role-aware system.",
+    image: "/Projects/English-Hunt-LMS.png",
+    tags: [
+      "Client Work",
+      "LMS",
+      "EdTech",
+      "Multi-tenant",
+      "Full-Stack",
+      "AI",
+    ],
+    category: "Client Work",
+    categories: ["Education", "Client Work"],
     status: "active",
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "JWT", "Redux"],
+    techStack: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "JWT",
+      "Gemini",
+      "Vitest",
+      "Playwright",
+    ],
     features: [
-      "Course management system with categories and lessons",
-      "User enrollment and progress tracking",
-      "Role-based access (Admin/Instructor/Student)",
-      "Interactive course player with video support",
-      "Admin dashboard for user and course management",
-      "Responsive mobile-friendly design",
+      "Course catalog, lesson player, and enrollment with free previews",
+      "Server-scored quizzes with autosave, resume, and attempt history",
+      "Vocabulary practice with spaced-repetition review",
+      "Sentence builder with multiple exercise types and server validation",
+      "Unified learning progress across lessons, quizzes, vocabulary, and sentences",
+      "Payments, notifications, student dashboard, and an AI learning assistant",
+      "Multi-tenant institute workspace with role-based permissions",
+      "Admissions, batches, routines, attendance, finance, and exams",
+      "Configurable grading, results, announcements, reports, and an audit log",
+      "Student and guardian portal backed by tenant-isolated APIs",
     ],
     challenges: [
-      "Implementing complex role-based access control across the platform",
-      "Designing efficient database schema for course-lesson relationships",
-      "Building a responsive video player with progress tracking",
+      "Designing a 57-model Prisma schema spanning LMS and institute operations",
+      "Enforcing tenant isolation from verified institution membership",
+      "Building a module/action permission system with per-role templates",
+      "Making quizzes and payments idempotent and safe to resume",
+      "Linking institute batches to LMS courses without duplicating progress",
     ],
     learningOutcomes: [
-      "Authentication & role-based access control patterns",
-      "RESTful API development with Express.js",
-      "MongoDB data modeling for complex relationships",
-      "State management with Redux for large applications",
-      "Protected routes and middleware implementation",
+      "Multi-tenant architecture with membership-verified context",
+      "Role and permission modelling for complex organizations",
+      "Relational data modelling for finance, attendance, and exams",
+      "API design with Express, Prisma, Zod, and Swagger",
+      "End-to-end testing with Vitest, Supertest, and Playwright",
     ],
     links: {},
+  },
+  {
+    id: "6",
+    title: "MoneyFlow",
+    slug: "moneyflow",
+    description:
+      "An AI-first personal finance SaaS for accounts, budgets, goals, and spending insights, built with Next.js and NestJS.",
+    detailedDescription:
+      "MoneyFlow (working title) is a personal finance SaaS for students, beginner savers, and young earners under the PaathAI umbrella. It is built as a modular monolith with a Next.js 16 web app, a NestJS API, and PostgreSQL 16 via Prisma. Money is stored as exact integer minor units (BDT-first), with accounts, income/expense/transfer ledger, categories, summaries, budgets, savings goals, reports, preferences, a customizable dashboard, CSV export, and self-service deletion with audit events. Authentication uses Better Auth with Argon2id and HttpOnly sessions, and an AI money assistant grounded in recorded data is planned for V1.",
+    image: "/Projects/Money-Flow-Saas.png",
+    tags: [
+      "SaaS",
+      "FinTech",
+      "Personal Finance",
+      "Full-Stack",
+      "AI-First",
+      "TypeScript",
+    ],
+    category: "SaaS",
+    status: "active",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Better Auth",
+      "Vitest",
+    ],
+    features: [
+      "Accounts and wallets with server-derived balances",
+      "Income, expense, and transfer ledger with filters and stable pagination",
+      "Budgets with per-category limits and truthful overspend states",
+      "Savings goals with a contribution ledger and emergency-fund preset",
+      "Daily, weekly, and monthly summaries plus category reports",
+      "Customizable dashboard layout with persisted widget order",
+      "Theme, language (English/Bangla), and locale preferences",
+      "CSV export and self-service account deletion with an audit trail",
+      "Exact BDT money arithmetic in integer minor units",
+      "AI money assistant planned for V1, grounded in recorded data",
+    ],
+    challenges: [
+      "Keeping financial arithmetic exact with integer minor units instead of floating point",
+      "Designing a modular monolith where only the API owns the database",
+      "Enforcing per-user isolation on every read, write, export, and delete",
+      "Making balances, budgets, and goal progress derived rather than stored",
+      "Designing idempotent, transactional flows for money movement",
+    ],
+    learningOutcomes: [
+      "Domain-driven money modelling with strict parsing and exact arithmetic",
+      "NestJS modular architecture with thin controllers and domain services",
+      "Prisma schema design with financial invariants and migrations",
+      "Secure session auth with Argon2id, HttpOnly cookies, and rate limits",
+      "Testing strategy across unit, PostgreSQL integration, and web layers",
+    ],
+    links: {
+      visit: "https://money-flow-sigma-snowy.vercel.app/",
+    },
   },
   {
     id: "3",
@@ -185,6 +301,12 @@ export const projects: Project[] = [
     links: {},
   },
 ]
+
+export function getProjectCategories(project: Project): ProjectCategory[] {
+  return project.categories && project.categories.length > 0
+    ? project.categories
+    : [project.category];
+}
 
 export function getProjectBySlug(slug: string | undefined | null): Project | null {
   const normalized = decodeURIComponent(String(slug ?? "")).trim()

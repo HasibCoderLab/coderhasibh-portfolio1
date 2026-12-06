@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import type { Project } from "@/lib/projects-data";
+import { getProjectCategories, type Project } from "@/lib/projects-data";
+import { CategoryBadge } from "@/components/ui/category-badge";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -42,9 +43,11 @@ export function ProjectCard({ project }: { project: Project }) {
             </span>
           </>
         )}
-        <span className="absolute left-4 top-4 z-10 rounded-md border border-zinc-700/60 bg-zinc-950/60 px-2.5 py-1 text-[11px] font-medium text-zinc-300 backdrop-blur">
-          {project.category}
-        </span>
+        <div className="absolute left-4 top-4 z-10 flex flex-wrap gap-1.5">
+          {getProjectCategories(project).map((category) => (
+            <CategoryBadge key={category} category={category} />
+          ))}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-5">

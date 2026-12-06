@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getAllBlogSlugs } from "@/lib/blog";
 import { getAllProjectSlugs } from "@/lib/projects-data";
 // import { getAllSnippetSlugs } from "@/lib/snippets-data";
 
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const blogRoutes: MetadataRoute.Sitemap = getAllBlogSlugs().map((slug) => ({
+    url: `${base}/blog/${slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
   // const snippetRoutes: MetadataRoute.Sitemap = getAllSnippetSlugs().map(
   //   (slug) => ({
   //     url: `${base}/snippets/${slug}`,
@@ -35,5 +43,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   //   })
   // );
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes];
 }

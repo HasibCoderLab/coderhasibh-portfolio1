@@ -16,7 +16,9 @@ import { buttonClass } from "@/components/ui/button";
 import {
   getAllProjectSlugs,
   getProjectBySlug,
+  getProjectCategories,
 } from "@/lib/projects-data";
+import { CategoryBadge } from "@/components/ui/category-badge";
 import { personal } from "@/lib/constants";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -62,9 +64,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <Reveal>
             <div className="mt-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-zinc-800/60 bg-zinc-900/40 px-2.5 py-1 text-xs font-medium text-zinc-400">
-                  {project.category}
-                </span>
+                {getProjectCategories(project).map((category) => (
+                  <CategoryBadge key={category} category={category} />
+                ))}
                 <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium capitalize text-emerald-400">
                   {project.status}
                 </span>

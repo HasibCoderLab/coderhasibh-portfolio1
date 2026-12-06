@@ -6,7 +6,11 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProjectCard } from "@/components/sections/project-card";
 import { cn } from "@/lib/utils";
-import { getAllProjects, projectCategories } from "@/lib/projects-data";
+import {
+  getAllProjects,
+  getProjectCategories,
+  projectCategories,
+} from "@/lib/projects-data";
 
 type Category = (typeof projectCategories)[number];
 
@@ -14,7 +18,9 @@ export default function ProjectsPage() {
   const [filter, setFilter] = useState<Category>("All");
   const projects = getAllProjects();
   const filtered =
-    filter === "All" ? projects : projects.filter((p) => p.category === filter);
+    filter === "All"
+      ? projects
+      : projects.filter((p) => getProjectCategories(p).includes(filter));
 
   return (
     <div className="page-shell">
