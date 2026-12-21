@@ -15,7 +15,6 @@
   --animate-shimmer: shimmer 3.5s linear infinite;
   --animate-marquee: marquee 34s linear infinite;
   --animate-border-spin: border-spin 9s linear infinite;
-  --animate-timeline-travel: timeline-travel 5s ease-in-out infinite;
   --animate-aurora-a: aurora-a 20s ease-in-out infinite;
   --animate-aurora-b: aurora-b 26s ease-in-out infinite;
   --animate-aurora-c: aurora-c 32s ease-in-out infinite;
@@ -46,13 +45,6 @@
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
-@keyframes timeline-travel {
-  0% { top: 0; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
 @keyframes aurora-a {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(-6%, 8%, 0) scale(1.12); }
@@ -71,6 +63,7 @@
 :root {
   color-scheme: dark;
   --page-gutter: 1.5rem;
+  --sidebar-width: 260px;
 }
 
 @media (min-width: 768px) {
@@ -133,6 +126,105 @@ body {
 @media (min-width: 768px) {
   .page-shell {
     padding-top: 7.5rem;
+  }
+}
+
+/* Collapsible desktop sidebar (lg+ only; md keeps the full expanded sidebar). */
+.sidebar-icon-collapsed {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  html[data-sidebar="collapsed"] {
+    --sidebar-width: 72px;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-icon-expanded {
+    display: none;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-icon-collapsed {
+    display: block;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-inner {
+    padding: 1.25rem 0.75rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-top {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-brand {
+    justify-content: center;
+    gap: 0;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-toggle {
+    margin-left: 0;
+  }
+
+  /* Visually hidden but kept in the accessibility tree so links keep their names. */
+  html[data-sidebar="collapsed"] .sidebar-label,
+  html[data-sidebar="collapsed"] .sidebar-brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-heading {
+    display: none;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-nav-link {
+    justify-content: center;
+    gap: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-nav-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-active-dot {
+    display: none;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-connect {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-socials {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-social-link {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  html[data-sidebar="collapsed"] .sidebar-resume {
+    width: 100%;
+    height: 2.5rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    gap: 0;
   }
 }
 

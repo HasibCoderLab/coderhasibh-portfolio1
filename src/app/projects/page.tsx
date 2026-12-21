@@ -64,7 +64,7 @@ export default function ProjectsPage() {
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.25, delay: index * 0.04 }}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} eager={index < 2} />
               </motion.div>
             ))}
           </AnimatePresence>

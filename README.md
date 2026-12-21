@@ -16,8 +16,9 @@ A production-focused personal portfolio for **Mohammad Hasib Hasan**, a Full Sta
 | Route | Description |
 | --- | --- |
 | `/` | Hero, animated tech marquee, stats, featured projects, interactive shader playground, contact CTA |
-| `/about` | Personal story, focus areas, and highlights |
-| `/experience` | Color-coded timeline of roles with a traveling glow beam |
+| `/about` | Personal story, focus areas, highlights, and the SparkCodeLabs YouTube card |
+| `/experience` | Year-by-year journey (2026 → 2024), one card per year with a single violet accent |
+| `/services` | Services grounded in project data, with chips from project tech stacks and a contact CTA |
 | `/projects` | Filterable project grid with animated transitions |
 | `/projects/[slug]` | Static project detail pages with screenshots, features, challenges, and learnings |
 | `/tools` | 36 tools and technologies across categorized, brand-tinted cards |
@@ -44,7 +45,7 @@ Full write-ups for these projects live in [`public/md-Files-for-Project/`](./pub
   - Orbiting wireframe scene reused on the CTA and 404 page
   - Interactive morphing-particle playground (sphere → torus knot → galaxy → helix) with pointer tilt and click pulse
 - **Site-wide motion**
-  - Ambient aurora background and a subtle cursor-follow glow
+  - Subtle ambient aurora background
   - Scroll progress bar
   - Word-by-word heading reveals
   - Infinite tech marquee (pauses on hover)
@@ -213,9 +214,15 @@ If neither provider key is present, the endpoint returns `503` with a clear "not
 ## Managing Content
 
 - **Personal info, skills, experience, tools:** `src/lib/constants.ts`
+- **Career start year / Years building:** `careerStartYear` in `src/lib/constants.ts`. The stat counts calendar years inclusively (2024, 2025, 2026 → 3 in 2026); change it there only.
+- **Experience timeline:** `experienceData` in `src/lib/constants.ts` holds one card per year, newest first: 2026 Full Stack Developer (Freelance / Remote), 2025 professional-level work, 2024 self-taught learning. It has no employer names and no job title before 2026.
 - **Projects and screenshots:** `src/lib/projects-data.ts`
 - **Blog posts and post content:** `src/lib/blog.ts`
 - **Snippets:** `src/lib/snippets-data.ts`
+
+### Disabled content
+
+The three pre-2024 experience entries were removed because they predate the 2024 start year and named employers and job titles. They are kept in git history only. The `Roles held` stat is still commented out in `src/components/sections/stats.tsx` with `// DISABLED (re-enable later): ...`. To restore it, uncomment that line, re-add the `experienceData` import, and change the stats grid back to `sm:grid-cols-4`.
 
 ### Enabling the private snippets feature
 
@@ -254,6 +261,7 @@ Set `NEXT_PUBLIC_SITE_URL` to your real domain so canonicals, Open Graph URLs, `
 
 - **GitHub:** [@HasibCoderLab](https://github.com/HasibCoderLab)
 - **LinkedIn:** [coderhasibh](https://www.linkedin.com/in/coderhasibh/)
+- **YouTube:** [SparkCodeLabs](https://www.youtube.com/@SparkCodeLabs)
 - **Email:** [mohammodhasibhasan@gmail.com](mailto:mohammodhasibhasan@gmail.com)
 
 ---

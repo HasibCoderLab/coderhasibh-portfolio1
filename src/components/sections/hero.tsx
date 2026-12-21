@@ -17,15 +17,19 @@ const HeroCanvas = dynamic(() => import("./hero-canvas"), {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const nameGradient =
-  "bg-gradient-to-r from-pink-400 via-fuchsia-300 to-pink-400 bg-[length:200%_auto] animate-shimmer bg-clip-text text-transparent";
+  "bg-gradient-to-r from-accent-strong via-accent to-accent-strong bg-[length:200%_auto] animate-shimmer bg-clip-text text-transparent";
 
-export function Hero() {
+export function Hero({ resumeAvailable = false }: { resumeAvailable?: boolean }) {
   const reduce = useReducedMotion();
 
+  // Keep the initial style identical between server and client; only the
+  // timing changes for reduced-motion users so hydration never mismatches.
   const item = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 14 },
+    initial: { opacity: 0, y: 14 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.55, delay, ease: EASE },
+    transition: reduce
+      ? { duration: 0, delay: 0 }
+      : { duration: 0.55, delay, ease: EASE },
   });
 
   return (
@@ -60,21 +64,17 @@ export function Hero() {
               className="block min-h-[3.3em] sm:min-h-[2.1em]"
             >
               <span className="text-zinc-50">{"Hi, I'm "}</span>
-              {reduce ? (
-                <span className={nameGradient}>Mohammad Hasib Hasan</span>
-              ) : (
-                <TypingAnimation
-                  className={`${nameGradient} leading-[1.05]`}
-                  cursorClassName="text-pink-400"
-                  typeSpeed={55}
-                  delay={250}
-                  showCursor
-                  cursorStyle="line"
-                  startOnView={false}
-                >
-                  Mohammad Hasib Hasan
-                </TypingAnimation>
-              )}
+              <TypingAnimation
+                className={`${nameGradient} leading-[1.05]`}
+                cursorClassName="text-accent"
+                typeSpeed={55}
+                delay={250}
+                showCursor
+                cursorStyle="line"
+                startOnView={false}
+              >
+                Mohammad Hasib Hasan
+              </TypingAnimation>
             </span>
           </motion.h1>
 
@@ -102,14 +102,16 @@ export function Hero() {
               View selected work
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href={personal.resumeUrl}
-              download
-              className={buttonClass("secondary")}
-            >
-              <Download className="h-4 w-4" />
-              Resume
-            </a>
+            {resumeAvailable ? (
+              <a
+                href={personal.resumeUrl}
+                download
+                className={buttonClass("secondary")}
+              >
+                <Download className="h-4 w-4" />
+                Resume
+              </a>
+            ) : null}
             <Link href="/contact" className={buttonClass("ghost")}>
               Get in touch
             </Link>

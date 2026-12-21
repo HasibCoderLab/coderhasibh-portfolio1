@@ -48,13 +48,24 @@ export function TypingAnimation({
   const [wordIndex, setWordIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [phase, setPhase] = useState<"typing" | "pause" | "deleting">("typing");
+  // Resolved after mount so the first client render matches the server HTML
+  // (the server cannot know the user's motion preference).
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
 
   const deletingSpeed = deleteSpeed ?? Math.max(1, Math.round(typeSpeed / 2));
   const currentWord = wordsToAnimate[wordIndex] ?? "";
   const graphemes = useMemo(() => Array.from(currentWord), [currentWord]);
 
   useEffect(() => {
-    if (!shouldStart || wordsToAnimate.length === 0) return;
+    if (!shouldStart || wordsToAnimate.length === 0 || reduceMotion) return;
 
     const isFirstPause = delay > 0 && charIndex === 0 && displayedText === "";
     const wait = isFirstPause
@@ -88,6 +99,7 @@ export function TypingAnimation({
     return () => clearTimeout(timeout);
   }, [
     shouldStart,
+    reduceMotion,
     phase,
     charIndex,
     wordIndex,
@@ -102,10 +114,12 @@ export function TypingAnimation({
   ]);
 
   const isComplete =
-    !loop &&
-    wordsToAnimate.length <= 1 &&
-    charIndex >= graphemes.length &&
-    phase !== "deleting";
+    reduceMotion ||
+    (!loop &&
+      wordsToAnimate.length <= 1 &&
+      charIndex >= graphemes.length &&
+      phase !== "deleting");
+  const visibleText = reduceMotion ? currentWord : displayedText;
 
   const cursor =
     cursorStyle === "block" ? "▌" : cursorStyle === "underscore" ? "_" : "|";
@@ -115,7 +129,7 @@ export function TypingAnimation({
       ref={elementRef}
       className={cn("leading-[1.1] tracking-[-0.02em]", className)}
     >
-      {displayedText}
+      {visibleText}
       {showCursor && !isComplete ? (
         <span
           className={cn(

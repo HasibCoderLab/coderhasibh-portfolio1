@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Youtube } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { personal } from "@/lib/constants";
+import { personal, youtube } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
@@ -24,11 +24,24 @@ export function SiteFooter() {
             href={personal.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-200"
           >
-            <Linkedin className="h-4 w-4" />
+            <Linkedin className="h-4 w-4" aria-hidden="true" />
             LinkedIn
           </a>
+          {youtube.url ? (
+            <a
+              href={youtube.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${youtube.name} on YouTube`}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-200"
+            >
+              <Youtube className="h-4 w-4" aria-hidden="true" />
+              {youtube.name}
+            </a>
+          ) : null}
           <Link
             href="/contact"
             className="inline-flex items-center gap-1.5 transition-colors hover:text-zinc-200"
