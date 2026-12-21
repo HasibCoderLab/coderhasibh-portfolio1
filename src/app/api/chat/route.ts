@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { careerStartYear, experienceData } from "@/lib/constants";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -10,6 +11,8 @@ const REQUEST_TIMEOUT_MS = 30000;
 
 type ChatRole = "user" | "assistant";
 type ChatMessage = { role: ChatRole; content: string };
+
+const currentRole = experienceData[0];
 
 const SYSTEM_PROMPT = `You are the portfolio assistant for Mohammad Hasib Hasan, a Full Stack Developer based in Bangladesh.
 
@@ -29,10 +32,9 @@ SKILLS:
 - AI: ChatGPT, Claude, Gemini, LangChain, Vector DB, AI Agents
 
 EXPERIENCE:
-1. Full Stack Developer (2024-Present), Freelance / Remote.
-2. MERN Stack Developer (2023-2024), Software Agency.
-3. Frontend Developer (2022-2023), Digital Agency.
-4. Junior Developer (2021-2022), learning and building.
+- ${currentRole.title} (${currentRole.subtitle}), ${currentRole.period}. ${currentRole.description}
+- Career story: started learning web development (self-taught) in ${careerStartYear}; stepped up to professional-level work in ${experienceData[1].year}; became a Full Stack Developer in ${currentRole.year}.
+- Do not mention any employer, job title before 2026, or date before ${careerStartYear}.
 
 PROJECTS:
 1. UR Shop BD (client work) — production-grade Bangladeshi e-commerce platform with a server-rendered catalog, real PostgreSQL cart, COD checkout, order tracking, and URIA, a bilingual AI shopping assistant (Next.js, TypeScript, Prisma, PostgreSQL).

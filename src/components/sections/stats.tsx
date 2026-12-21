@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
-import { experienceData, skills, tools } from "@/lib/constants";
+import { careerStartYear, skills, tools } from "@/lib/constants";
 import { getAllProjects } from "@/lib/projects-data";
 import { Container } from "@/components/ui/container";
 
@@ -16,9 +16,15 @@ const techCount = new Set([
 
 const stats = [
   { value: getAllProjects().length, suffix: "+", label: "Projects shipped" },
-  { value: new Date().getFullYear() - 2021, suffix: "+", label: "Years building" },
+  // Counts calendar years inclusively: 2024, 2025, 2026 => 3 in 2026.
+  {
+    value: new Date().getFullYear() - careerStartYear + 1,
+    suffix: "",
+    label: "Years building",
+  },
   { value: techCount, suffix: "", label: "Tools & technologies" },
-  { value: experienceData.length, suffix: "", label: "Roles held" },
+  // DISABLED (re-enable later): only one role remains
+  // { value: experienceData.length, suffix: "", label: "Roles held" },
 ];
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
@@ -45,9 +51,12 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
     return () => cancelAnimationFrame(frameId);
   }, [inView, reduce, to]);
 
+  // Once in view, reduced-motion users get the final number immediately instead of a count-up.
+  const displayed = reduce && inView ? to : value;
+
   return (
     <span ref={ref}>
-      {reduce ? to : value}
+      {displayed}
       {suffix}
     </span>
   );
@@ -57,7 +66,7 @@ export function Stats() {
   return (
     <section className="border-b border-zinc-800/50">
       <Container>
-        <div className="grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-3">
           {stats.map((stat) => (
             <div
               key={stat.label}

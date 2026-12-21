@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/sections/hero";
-import { OrbitCanvas, WaveCanvas } from "@/components/sections/three-backgrounds";
 import { ProjectCard } from "@/components/sections/project-card";
 import { Playground } from "@/components/sections/playground";
 import { TechMarquee } from "@/components/sections/tech-marquee";
@@ -12,13 +11,15 @@ import { SectionHeading } from "@/components/ui/page-header";
 import { buttonClass } from "@/components/ui/button";
 import { personal } from "@/lib/constants";
 import { getAllProjects } from "@/lib/projects-data";
+import { hasResumePdf } from "@/lib/resume";
 
 export default function HomePage() {
   const featuredProjects = getAllProjects().slice(0, 4);
+  const resumeAvailable = hasResumePdf();
 
   return (
     <div>
-      <Hero />
+      <Hero resumeAvailable={resumeAvailable} />
       <TechMarquee />
       <Stats />
 
@@ -62,30 +63,8 @@ export default function HomePage() {
       <section className="border-t border-zinc-800/50 py-20 md:py-24">
         <Container>
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl p-px">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[220%] w-[220%] animate-border-spin bg-[conic-gradient(from_0deg,transparent_0deg,rgba(139,124,246,0.55)_55deg,transparent_120deg,transparent_240deg,rgba(232,121,249,0.45)_300deg,transparent_360deg)] opacity-70 blur-[2px]"
-              />
-              <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] border border-zinc-800/60 bg-gradient-to-br from-zinc-900/60 via-zinc-950 to-zinc-950 px-6 py-12 sm:px-10 md:py-16">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-70"
-              >
-                <WaveCanvas />
-                <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/80 to-zinc-950/10" />
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-violet-500/10 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-8 top-1/2 hidden h-52 w-52 -translate-y-1/2 lg:block xl:right-16 xl:h-64 xl:w-64"
-              >
-                <OrbitCanvas />
-              </div>
-              <div className="relative max-w-xl">
+            <div className="overflow-hidden rounded-3xl border border-zinc-800/60 bg-gradient-to-br from-zinc-900/60 via-zinc-950 to-zinc-950 px-6 py-12 sm:px-10 md:py-16">
+              <div className="max-w-xl">
                 <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-violet-300/80">
                   Let&apos;s build
                 </p>
@@ -109,7 +88,6 @@ export default function HomePage() {
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
-              </div>
               </div>
             </div>
           </Reveal>

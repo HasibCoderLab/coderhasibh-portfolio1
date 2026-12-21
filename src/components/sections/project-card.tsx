@@ -4,7 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 import { getProjectCategories, type Project } from "@/lib/projects-data";
 import { CategoryBadge } from "@/components/ui/category-badge";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  eager = false,
+}: {
+  project: Project;
+  eager?: boolean;
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
@@ -17,6 +23,7 @@ export function ProjectCard({ project }: { project: Project }) {
               src={project.image}
               alt={`${project.title} preview`}
               fill
+              loading={eager ? "eager" : "lazy"}
               sizes="(min-width: 640px) 50vw, 100vw"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />

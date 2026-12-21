@@ -342,7 +342,7 @@ export default function Chatbot() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-24 right-4 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:shadow-violet-500/40 active:scale-95 md:bottom-6 md:right-6"
+        className="fixed bottom-24 right-4 z-50 flex h-13 w-13 items-center justify-center rounded-full bg-accent-strong text-zinc-950 shadow-lg shadow-accent/20 transition-all hover:scale-105 hover:shadow-accent/40 active:scale-95 md:bottom-6 md:right-6"
         aria-label={open ? "Close assistant" : "Open assistant"}
         aria-expanded={open}
       >

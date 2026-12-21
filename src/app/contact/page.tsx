@@ -9,6 +9,7 @@ import {
   Linkedin,
   Facebook,
   Instagram,
+  Youtube,
   CheckCircle2,
   AlertCircle,
   Loader2,
@@ -17,7 +18,7 @@ import { Container } from "@/components/ui/container";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { buttonClass } from "@/components/ui/button";
-import { personal } from "@/lib/constants";
+import { personal, youtube } from "@/lib/constants";
 
 type Status = "idle" | "submitting" | "success" | "error" | "unconfigured";
 
@@ -26,6 +27,9 @@ const socialLinks = [
   { href: personal.social.linkedin, label: "LinkedIn", Icon: Linkedin },
   { href: personal.social.facebook, label: "Facebook", Icon: Facebook },
   { href: personal.social.instagram, label: "Instagram", Icon: Instagram },
+  ...(youtube.url
+    ? [{ href: youtube.url, label: `${youtube.name} on YouTube`, Icon: Youtube }]
+    : []),
 ];
 
 const inputClass =
